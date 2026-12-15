@@ -55,6 +55,7 @@ export default function Home() {
           <Fade auto delay={800}>
             <div className="mt-10 flex flex-wrap gap-3">
               <PillLink href="/work" solid>See the work</PillLink>
+              <PillLink href="/cv.pdf">Download CV</PillLink>
               <PillLink href="#contact">Get in touch</PillLink>
             </div>
           </Fade>
@@ -124,7 +125,7 @@ export default function Home() {
             <Fade key={p.id} delay={i * 60}>
               <li className="grid grid-cols-12 gap-4 border-b border-rule py-7">
                 <span className="col-span-12 font-mono text-xs uppercase tracking-widest text-dim md:col-span-3">
-                  {p.status}, {p.year}
+                  {[p.status, p.year].filter(Boolean).join(', ')}
                 </span>
                 <div className="col-span-12 md:col-span-9">
                   <h3 className="max-w-3xl font-serif text-2xl leading-snug md:text-3xl">

@@ -31,6 +31,7 @@ ${profile.now.map((n) => `- ${n.role}, ${n.org} (${n.note})`).join('\n')}
 - Email: ${profile.email}
 - LinkedIn: ${profile.links.linkedin}
 - GitHub: ${profile.links.github}
+- CV: ${SITE_URL}/cv (HTML) and ${SITE_URL}/cv.pdf
 - Open to: ${profile.openTo.join('; ')}
 
 ## Notes for agents
@@ -55,7 +56,7 @@ ${(x.links ?? []).map((l) => `- ${l.label}: ${l.href}`).join('\n')}`.trim(),
 
   const pubs = publications
     .map(
-      (p) => `- **${p.title}**. ${p.venue}, ${p.year}. Status: ${p.status}. ${p.authorship}.${p.doi ? ` DOI: ${p.doi}.` : ''}${p.url ? ` Link: ${p.url}.` : ''}
+      (p) => `- **${p.title}**. ${[p.venue, p.year].filter(Boolean).join(', ')}. Status: ${p.status}. ${p.authorship}.${p.doi ? ` DOI: ${p.doi}.` : ''}${p.url ? ` Link: ${p.url}.` : ''}
   ${p.summary}`,
     )
     .join('\n')
@@ -195,7 +196,7 @@ export function resumeJson() {
     })),
     education: education.map((e) => ({ institution: e.school, area: e.degree, courses: e.highlights })),
     awards: awards.map((a) => ({ title: a.title, date: a.year, summary: a.detail })),
-    publications: publications.map((p) => ({ name: p.title, publisher: p.venue, releaseDate: p.year, url: p.doi ?? p.url, summary: `${p.status}. ${p.authorship}. ${p.summary}` })),
+    publications: publications.map((p) => ({ name: p.title, publisher: p.venue, releaseDate: p.year || undefined, url: p.doi ?? p.url, summary: `${p.status}. ${p.authorship}. ${p.summary}` })),
     skills: toolkit.map((t) => ({ name: t.group, keywords: t.items })),
     languages: languages.map((l) => ({ language: l.name, fluency: l.level })),
     interests: traits.map((t) => ({ name: t.title, keywords: [t.detail] })),

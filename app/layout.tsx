@@ -3,9 +3,6 @@ import { Syne, Cormorant } from 'next/font/google'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
-import Effects from '@/components/Effects'
 import { SITE_URL, profile } from '@/content/profile'
 import { personJsonLd } from '@/lib/agents'
 
@@ -39,10 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${syne.variable} ${cormorant.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="bg-ink text-paper">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }} />
-        <Effects />
-        <Nav />
-        <main className="relative z-10">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   )

@@ -68,6 +68,6 @@ export const gallery: Photo[] = [
   { src: '/photos/eracing-workshop.jpg', alt: 'Rafael working on a robot in the workshop', caption: 'Late night at the workshop', w: 1084, h: 722 },
   { src: '/photos/behring-smile.jpg', alt: 'Rafael smiling in a workshop session', caption: 'Behring Founders, 2026', w: 1800, h: 1200 },
   { src: '/photos/eracing-team.jpg', alt: 'The Robocar team with their robot', caption: 'The Robocar team', w: 1280, h: 720 },
-  { src: '/photos/conference-2025.jpg', alt: 'Rafael at a conference', caption: 'Conference, 2025', w: 1087, h: 721 },
+  { src: '/photos/conference-2025.jpg', alt: 'Rafael at Brasa em Casa', caption: 'Brasa em Casa, 2025', w: 1087, h: 721 },
   { src: '/photos/unicamp-acceptance.jpg', alt: 'Rafael celebrating his admission to Unicamp', caption: 'Admitted to Unicamp', w: 960, h: 1280 },
 ]

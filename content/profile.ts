@@ -54,7 +54,7 @@ export const education = [
 
 export const languages = [
   { name: 'Portuguese', level: 'Native' },
-  { name: 'English', level: 'Fluent (C1)' },
+  { name: 'English', level: 'Fluent, C1' },
   { name: 'French', level: 'Intermediate' },
   { name: 'Spanish', level: 'Intermediate' },
 ]

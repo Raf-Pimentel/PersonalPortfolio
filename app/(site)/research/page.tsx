@@ -35,7 +35,7 @@ export default function ResearchPage() {
                 <div className="col-span-12 md:col-span-9">
                   <h2 className="max-w-4xl font-serif text-3xl leading-[1.1] md:text-4xl">{p.title}</h2>
                   <p className="mt-4 font-mono text-xs uppercase tracking-widest text-dim">
-                    {p.venue}, {p.year}
+                    {[p.venue, p.year].filter(Boolean).join(', ')}
                   </p>
                   <p className="mt-1 font-mono text-xs uppercase tracking-widest text-faint">{p.authorship}</p>
                   <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-paper/80">{p.summary}</p>
