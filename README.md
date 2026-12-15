@@ -27,7 +27,7 @@ The pages, `llms.txt`, `llms-full.txt`, `resume.json`, the sitemap and the JSON-
 
 ## Custom domain
 
-Set `NEXT_PUBLIC_SITE_URL` in Vercel to the final domain (for example `https://rafaelmelo.co`) so canonical URLs, the sitemap and `llms.txt` point to it.
+The site lives at https://rafaelpmelo.com.br (registered at registro.br, DNS pointed to Vercel; `www` redirects to the bare domain). `NEXT_PUBLIC_SITE_URL` in Vercel and the fallback in `content/profile.ts` both hold that address, so canonical URLs, the sitemap, `llms.txt` and the CV use it.
 
 ## Running
 

@@ -2,7 +2,7 @@
 // The pages, llms.txt, llms-full.txt, resume.json and JSON-LD are all generated from these files.
 // Last reviewed: 2026-12-15.
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-academico-ruby.vercel.app'
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rafaelpmelo.com.br'
 
 export const profile = {
   name: 'Rafael Melo',

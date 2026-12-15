@@ -60,8 +60,12 @@ export default function AsciiPortrait({ className = '' }: { className?: string }
       raf = requestAnimationFrame(draw)
       if (!visible) return
       const t = reduce ? 1e9 : now - t0
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // Clear the whole bitmap in device pixels first. Clearing after the scale
+      // missed the bottom and right edges whenever the page zoom made dpr < 1,
+      // so old frames piled up there.
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, cv.width, cv.height)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.font = `${cw * 1.62}px ${GeistMono.style.fontFamily}`
       ctx.textBaseline = 'top'
       const radius = cw * 11
