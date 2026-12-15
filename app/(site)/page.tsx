@@ -100,7 +100,18 @@ export default function Home() {
       {/* Behring band */}
       <section className="relative">
         <div className="relative h-[80vh] min-h-[520px] overflow-hidden">
-          <Image src="/photos/behring-audience.jpg" alt="Rafael at Behring Founders, listening with his hand on his chin" fill sizes="100vw" className="object-cover grayscale brightness-75" />
+          {/* Box kept at the photo's own 3:2 ratio, so the spotlight and the marker stay on Rafael at any screen size */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: 'max(100vw, 120vh, 780px)', aspectRatio: '3 / 2' }}>
+            <Image src="/photos/behring-audience.jpg" alt="Rafael at Behring Founders, in the second row with his hand on his chin" fill sizes="(min-width: 1400px) 100vw, 1400px" className="object-cover grayscale brightness-[0.45]" />
+            <Image src="/photos/behring-audience.jpg" alt="" aria-hidden fill sizes="(min-width: 1400px) 100vw, 1400px" className="object-cover grayscale contrast-110 [mask-image:radial-gradient(ellipse_14%_22%_at_41%_46%,black_55%,transparent)]" />
+            <div aria-hidden className="absolute left-[34.5%] top-[33%] h-[24%] w-[13%]">
+              <span className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-accent" />
+              <span className="absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-accent" />
+              <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-accent" />
+              <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-accent" />
+              <span className="absolute -top-7 left-0 whitespace-nowrap font-mono text-[11px] uppercase tracking-widest text-accent">Rafael</span>
+            </div>
+          </div>
           <Wedge />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
         </div>

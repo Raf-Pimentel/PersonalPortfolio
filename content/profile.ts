@@ -28,7 +28,6 @@ export const profile = {
     { value: 3, prefix: 'Top ', suffix: '', label: 'In class at Unicamp' },
   ],
   motto: 'People only dream in colors they have already seen.',
-  ambition: 'To positively impact the lives of more than a billion people.',
   openTo: ['Research collaborations', 'Founders building in AI, robotics or deep tech', 'Venture and ecosystem conversations'],
 }
 

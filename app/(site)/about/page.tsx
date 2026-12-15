@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Fade, Lines } from '@/components/Reveal'
 import { Container, Label, PageHero, SectionHead } from '@/components/Section'
-import { gallery, places, reading, story, threeWords, traits, travelled } from '@/content/about'
+import { gallery, places, reading, story, traits } from '@/content/about'
 import { languages } from '@/content/profile'
 import { beforeEngineering } from '@/content/work'
 
@@ -30,14 +30,6 @@ export default function AboutPage() {
               <p className={i === 0 ? 'font-serif text-3xl leading-snug md:text-4xl' : 'text-[16px] leading-relaxed text-paper/80'}>{s}</p>
             </Fade>
           ))}
-          <Fade>
-            <div className="border-t border-rule pt-6">
-              <Label>My team would say</Label>
-              <p className="mt-4 font-display text-[7.5vw] font-bold uppercase leading-none tracking-tightest md:text-5xl">
-                {threeWords.join(', ')}.
-              </p>
-            </div>
-          </Fade>
         </div>
       </Container>
 
@@ -51,6 +43,11 @@ export default function AboutPage() {
                 <p className="font-mono text-xs uppercase tracking-widest text-dim">{String(i + 1).padStart(2, '0')} / {t.label}</p>
                 <h3 className="mt-6 font-display text-4xl font-bold uppercase tracking-tightest md:text-5xl">{t.title}</h3>
                 <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/75">{t.detail}</p>
+                {t.link && (
+                  <a href={t.link.href} target="_blank" rel="noopener noreferrer" className="u-link mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
+                    {t.link.text} <span aria-hidden>↗</span>
+                  </a>
+                )}
               </div>
             </Fade>
           ))}
@@ -117,7 +114,6 @@ export default function AboutPage() {
             <ul className="mt-5 space-y-1 font-display text-3xl font-bold uppercase tracking-tightest">
               {places.map((p) => <li key={p}>{p}</li>)}
             </ul>
-            <p className="mt-6 text-sm leading-relaxed text-dim">Been to: {travelled.join(', ')}. The plan is the whole map.</p>
           </div>
           <div className="bg-ink p-8">
             <Label>Languages</Label>
@@ -145,19 +141,6 @@ export default function AboutPage() {
         </div>
       </Container>
 
-      {/* Ambition */}
-      <Container className="pb-32">
-        <div className="border-t border-rule pt-16">
-          <Label>The long game</Label>
-          <Lines
-            lines={['Positively impact', 'a billion lives.']}
-            className="mt-6 font-display text-[9vw] font-extrabold uppercase leading-[0.85] tracking-tightest md:text-[7.5vw]"
-          />
-          <Fade>
-            <p className="mt-8 max-w-xl font-serif text-2xl italic text-dim">Engineering, research and venture are the tools. That is the goal for the next ten years.</p>
-          </Fade>
-        </div>
-      </Container>
     </>
   )
 }

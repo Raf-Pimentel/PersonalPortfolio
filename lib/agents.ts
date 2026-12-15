@@ -3,7 +3,7 @@ import { SITE_URL, awards, education, languages, profile } from '@/content/profi
 import { KIND_LABEL, beforeEngineering, work } from '@/content/work'
 import { publications, unpublishedResearch } from '@/content/research'
 import { projects, toolkit } from '@/content/projects'
-import { places, reading, threeWords, traits } from '@/content/about'
+import { places, reading, traits } from '@/content/about'
 
 const UPDATED = '2026-12-15'
 
@@ -116,13 +116,11 @@ ${beforeEngineering.map((b) => `- ${b.title}. ${b.detail}`).join('\n')}
 
 ## Personal
 
-- In three words: ${threeWords.join(', ')}
-${traits.map((t) => `- ${t.title}: ${t.detail}`).join('\n')}
+${traits.map((t) => `- ${t.title}: ${t.detail}${t.link ? ` ${t.link.text}: ${t.link.href}` : ''}`).join('\n')}
 - Places that shaped him: ${places.join(', ')}
 - Books that shaped him: ${reading.shaped.map((b) => `${b.title} (${b.author})`).join(', ')}
 - Reading now: ${reading.now.map((b) => `${b.title} (${b.author})`).join(', ')}
 - Motto: "${profile.motto}"
-- Ambition: ${profile.ambition}
 `
 }
 

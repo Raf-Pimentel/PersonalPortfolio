@@ -54,7 +54,7 @@ export default function WorkPage() {
       <PageHero
         label="Work"
         title={['Work']}
-        intro="Venture, research, quantitative finance and robotics. Different rooms, same habit: build the thing, then build the team around it."
+        intro="Venture, research, quantitative finance and robotics."
       />
 
       <Container className="pb-24">
