@@ -97,7 +97,9 @@ export default function AsciiPortrait({ className = '' }: { className?: string }
           oy = dy * k
           alpha = Math.min(1, alpha + e * 0.4)
         }
-        ctx.fillStyle = `rgba(237,237,235,${alpha})`
+        // A diagonal cut in the lower right and the scattered characters burn yellow
+        const cut = c / cols + r / rows > 1.3
+        ctx.fillStyle = cut || e > 0.35 ? `rgba(255,209,0,${alpha})` : `rgba(237,237,235,${alpha})`
         ctx.fillText(glyph, x + ox, y + oy)
       }
       if (reduce) cancelAnimationFrame(raf)

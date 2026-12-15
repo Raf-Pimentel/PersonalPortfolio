@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import AsciiPortrait from '@/components/AsciiPortrait'
 import ProjectList from '@/components/ProjectList'
+import { Stroke, Wedge } from '@/components/Graphics'
 import { PillLink } from '@/components/Magnetic'
 import { Counter, Fade, Lines } from '@/components/Reveal'
 import { Container, Label, SectionHead } from '@/components/Section'
@@ -67,7 +68,7 @@ export default function Home() {
         <Container className="grid grid-cols-2 md:grid-cols-4">
           {profile.stats.map((s, i) => (
             <div key={s.label} className={`py-10 md:py-14 ${i % 2 ? 'pl-6' : ''} ${i > 0 ? 'md:border-l md:border-rule md:pl-8' : ''} ${i === 1 || i === 3 ? 'border-l border-rule' : ''}`}>
-              <p className="font-serif text-6xl leading-none md:text-7xl">
+              <p className="font-serif text-6xl leading-none text-accent md:text-7xl">
                 <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
               </p>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-dim">{s.label}</p>
@@ -100,6 +101,7 @@ export default function Home() {
       <section className="relative">
         <div className="relative h-[80vh] min-h-[520px] overflow-hidden">
           <Image src="/photos/behring-audience.jpg" alt="Rafael at Behring Founders, listening with his hand on his chin" fill sizes="100vw" className="object-cover grayscale brightness-75" />
+          <Wedge />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
         </div>
         <Container className="relative -mt-56 pb-10">
@@ -144,11 +146,12 @@ export default function Home() {
       </Container>
 
       {/* Motto */}
+      <Stroke />
       <Container className="pb-28 md:pb-40">
-        <figure className="border-t border-rule pt-16 md:pt-24">
+        <figure className="pt-10 md:pt-16">
           <Lines
             as="blockquote"
-            lines={['“People only dream', 'in colors they have', 'already seen.”']}
+            lines={['“People only dream', <>in <span className="text-accent">colors</span> they have</>, 'already seen.”']}
             className="font-serif text-5xl italic leading-[1.02] md:text-[7vw]"
           />
           <Fade>

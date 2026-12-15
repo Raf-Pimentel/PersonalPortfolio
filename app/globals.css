@@ -7,6 +7,7 @@
   --paper: #ededeb;
   --dim: #8c8c88;
   --rule: #232323;
+  --accent: #ffd100;
 }
 
 html {
@@ -33,7 +34,7 @@ body {
 }
 
 ::selection {
-  background: var(--paper);
+  background: var(--accent);
   color: var(--ink);
 }
 
@@ -67,7 +68,7 @@ body {
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 65%);
+  background: radial-gradient(circle, rgba(255, 209, 0, 0.07) 0%, rgba(255, 209, 0, 0) 65%);
   will-change: transform;
 }
 
@@ -116,7 +117,7 @@ body {
 }
 
 .u-link {
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: linear-gradient(var(--accent), var(--accent));
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
@@ -151,4 +152,10 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .auto .line-inner, .fade.auto { animation: none; }
+}
+
+/* Halftone dots, as in print. Fade them with a mask on the element. */
+.halftone {
+  background-image: radial-gradient(circle, currentColor 32%, transparent 36%);
+  background-size: 9px 9px;
 }

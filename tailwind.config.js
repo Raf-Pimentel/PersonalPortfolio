@@ -10,6 +10,7 @@ module.exports = {
         faint: '#4a4a48', // tertiary text
         rule: '#232323', // lines
         card: '#121212',
+        accent: '#FFD100', // the one color: yellow
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],

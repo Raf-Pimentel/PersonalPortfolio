@@ -7,7 +7,12 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 }
 
 export function Label({ children }: { children: ReactNode }) {
-  return <p className="font-mono text-xs uppercase tracking-widest text-dim">{children}</p>
+  return (
+    <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-dim">
+      <span aria-hidden className="inline-block h-2.5 w-2.5 bg-accent [clip-path:polygon(0_100%,100%_0,100%_100%)]" />
+      {children}
+    </p>
+  )
 }
 
 /** Section opener: small mono label, giant display title, optional link on the right. */

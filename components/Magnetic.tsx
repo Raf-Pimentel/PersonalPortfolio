@@ -23,15 +23,16 @@ export default function Magnetic({ children, strength = 0.3 }: { children: React
   )
 }
 
-export function PillLink({ href, children, solid = false, external = false }: { href: string; children: ReactNode; solid?: boolean; external?: boolean }) {
+export function PillLink({ href, children, solid = false, external = false, onAccent = false }: { href: string; children: ReactNode; solid?: boolean; external?: boolean; onAccent?: boolean }) {
+  const look = onAccent
+    ? solid ? 'border-ink bg-ink text-accent hover:bg-transparent hover:text-ink' : 'border-ink/25 text-ink hover:border-ink'
+    : solid ? 'border-accent bg-accent text-ink hover:bg-transparent hover:text-accent' : 'border-rule text-paper hover:border-accent hover:text-accent'
   return (
     <Magnetic>
       <a
         href={href}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm transition-colors duration-300 ${
-          solid ? 'border-paper bg-paper text-ink hover:bg-transparent hover:text-paper' : 'border-rule text-paper hover:border-paper'
-        }`}
+        className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm transition-colors duration-300 ${look}`}
       >
         {children}
       </a>
