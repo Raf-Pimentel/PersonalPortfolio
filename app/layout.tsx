@@ -1,38 +1,49 @@
-import type { Metadata } from 'next'
-import { Inter, Fraunces } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Syne, Cormorant } from 'next/font/google'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
 import './globals.css'
+import Nav from '@/components/Nav'
+import Footer from '@/components/Footer'
+import Effects from '@/components/Effects'
+import { SITE_URL, profile } from '@/content/profile'
+import { personJsonLd } from '@/lib/agents'
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' })
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-serif',
-  axes: ['opsz'],
-})
+const syne = Syne({ subsets: ['latin'], weight: ['500', '700', '800'], variable: '--font-display', display: 'swap' })
+const cormorant = Cormorant({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' })
+
+const description = profile.shortBio
 
 export const metadata: Metadata = {
-  title: 'Rafael Melo, Engineer & Researcher',
-  description:
-    'Mechatronics Engineering student at Unicamp (Top 3 out of 57). NXTP Fellow, NVIDIA-supported researcher in Computer Vision & Diffusion Models at LIDS, and former President of the Unicamp Entrepreneurship League.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Rafael Melo', template: '%s | Rafael Melo' },
+  description,
+  alternates: {
+    types: { 'text/plain': [{ url: '/llms.txt', title: 'llms.txt' }], 'application/json': [{ url: '/resume.json', title: 'JSON Resume' }] },
+  },
   openGraph: {
-    title: 'Rafael Melo, Engineer & Researcher',
-    description:
-      'Research across Computer Vision, Diffusion Models, Quantitative Finance and Autonomous Systems. Unicamp Mechatronics Engineering, Top 3 in class.',
-    images: [{ url: '/profile-photo.jpg', width: 800, height: 800, alt: 'Rafael Melo' }],
-    type: 'website',
+    title: 'Rafael Melo',
+    description,
+    url: '/',
+    siteName: 'Rafael Melo',
+    images: [{ url: '/photos/behring-portrait.jpg', width: 1200, height: 1800, alt: 'Rafael Melo' }],
+    type: 'profile',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Rafael Melo, Engineer & Researcher',
-    description: 'Computer Vision, Diffusion Models, Quantitative Finance & Autonomous Systems.',
-    images: ['/profile-photo.jpg'],
-  },
+  twitter: { card: 'summary_large_image', title: 'Rafael Melo', description, images: ['/photos/behring-portrait.jpg'] },
 }
+
+export const viewport: Viewport = { themeColor: '#0a0a0a' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${syne.variable} ${cormorant.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="bg-ink text-paper">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }} />
+        <Effects />
+        <Nav />
+        <main className="relative z-10">{children}</main>
+        <Footer />
+      </body>
     </html>
   )
 }

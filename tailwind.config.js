@@ -1,34 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './content/**/*.ts'],
   theme: {
     extend: {
       colors: {
-        paper: '#F9F8F6',
-        panel: '#F1EFEA',
-        line: '#E1DDD5',
-        navy: '#1D3557',
-        'navy-700': '#16283f',
-        ink: '#2B2A28',
-        muted: '#726D64',
+        ink: '#0a0a0a', // background
+        paper: '#ededeb', // main text
+        dim: '#8c8c88', // secondary text
+        faint: '#4a4a48', // tertiary text
+        rule: '#232323', // lines
+        card: '#121212',
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'Cambria', 'serif'],
-        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
-      keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(18px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
-      },
+      letterSpacing: { tightest: '-0.045em' },
     },
   },
   plugins: [],
